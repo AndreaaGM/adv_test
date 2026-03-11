@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- app/code/Adv/AddressMx/etc/db_schema.xml -->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!-- Tabla Sepomex -->
+    <table name="adv_sepomex_data" resource="default" engine="innodb" comment="Sepomex Data for MX Addresses">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="varchar" name="cp" nullable="false" length="5" comment="Código Postal"/>
+        <column xsi:type="varchar" name="colonia" nullable="false" length="255" comment="Colonia/Asentamiento"/>
+        <column xsi:type="varchar" name="tipo_asenta" nullable="true" length="100" comment="Tipo Asentamiento"/>
+        <column xsi:type="varchar" name="municipio" nullable="false" length="255" comment="Municipio/Alcaldía"/>
+        <column xsi:type="varchar" name="estado" nullable="false" length="255" comment="Estado"/>
+        <column xsi:type="varchar" name="ciudad" nullable="true" length="255" comment="Ciudad"/>
+        <column xsi:type="varchar" name="zona" nullable="true" length="50" comment="Zona"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <index referenceId="IDX_CP" indexType="btree">
+            <column name="cp"/>
+        </index>
+    </table> 
+    <!-- Extensión de customer_address_entity -->
+    <table name="customer_address_entity" resource="default" engine="innodb" comment="Customer Address Entity">
+
+        <column xsi:type="varchar" name="colonia" nullable="true" length="255" comment="Colonia"/>
+        <column xsi:type="varchar" name="municipio" nullable="true" length="255" comment="Municipio"/>
+        <column xsi:type="varchar" name="numero_exterior" nullable="true" length="50" comment="Número Exterior"/>
+        <column xsi:type="varchar" name="numero_interior" nullable="true" length="50" comment="Número Interior"/>
+    </table>
+
+</schema>

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="sepomex_import" xsi:type="object">
+                    Adv\AddressMx\Console\Command\ImportSepomex
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Customer\Api\AddressRepositoryInterface">
+        <plugin name="adv_addressmx_validate_cp"
+                type="Adv\AddressMx\Plugin\ValidatePostalCode"
+                sortOrder="10"/>
+    </type>
+    <type name="Magento\Customer\Api\AddressRepositoryInterface">
+        <plugin name="adv_addressmx_persist_extra_fields"
+                type="Adv\AddressMx\Plugin\PersistExtraFields"
+                sortOrder="20"/>
+    </type>
+    <preference for="Adv\AddressMx\Api\SepomexInterface"
+            type="Adv\AddressMx\Model\Api\Sepomex"/>
+
+
+
+    <!-- <type name="Magento\Customer\Api\AddressRepositoryInterface">
+        <plugin
+            name="adv_addressmx_address_save"
+            type="Adv\AddressMx\Plugin\AddressRepositoryPlugin"/>
+    </type> -->
+    <!-- <type name="Symfony\Component\Console\Application">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="sepomex_import" xsi:type="object">Adv\AddressMx\Console\Command\ImportSepomex</item>
+            </argument>
+        </arguments>
+    </type>
+ -->
+
+</config>
