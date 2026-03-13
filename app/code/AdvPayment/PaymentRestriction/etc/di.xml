@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <type name="Magento\Quote\Model\PaymentMethodManagement">
+        <plugin
+            name="advpayment_payment_restriction_plugin"
+            type="AdvPayment\PaymentRestriction\Plugin\PaymentMethodPlugin"
+            sortOrder="10"/>
+    </type>
+
+</config>

@@ -20,39 +20,50 @@ define([
         initialize: function () {
             this._super();
             var self = this;
+            var lastCP = '';
             console.log("Extra Fields JS cargado");
             // Al cambiar CP, consultar endpoint REST
-            
-            //var checkoutProvider = registry.get('checkoutProvider');
-            var checkoutData = registry.get('checkoutProvider');
-            var postcodeObservable = checkoutData.get('shippingAddress.postcode');
+            //Jquery
+            $(document).on('keyup change', "input[name='postcode']", function () {
 
-            
-            //checkoutProvider.on( 'shippingAddress.postcode', function (cp) {
-            postcodeObservable.subscribe(function (cp) {
+            var cp = $(this).val();
+            console.log("CP detectado:", cp);
 
-                console.log("CP detectado:", cp);
-                //Solo consultar cuando el CP tenga 5 dígitos
-                if (cp && cp.length === 5) {
+            if (cp && cp.length === 5 && cp !== lastCP) {
+
+                    lastCP = cp;
+
+                    console.log("Llamar API SEPOMEX");
+
                     $.get('/rest/V1/sepomex/colonias/' + cp, function (data) {
+
                         console.log("Respuesta API:", data);
+
                         if (data && data.length > 0) {
-                            //Autocompletar municipio
+
+                            // Autocompletar municipio
                             self.municipio(data[0].municipio);
-                            //Llenar dropdown colonias
-                            self.coloniaOptions(data.map(function (item) {
+
+                            // Llenar dropdown colonias
+                            var colonias = data.map(function (item) {
                                 return item.colonia;
-                            }));
+                            });
+
+                            self.coloniaOptions.removeAll();
+                            self.coloniaOptions(colonias);
+
+                            console.log("Municipio:", data[0].municipio);
+                            console.log("Colonias:", colonias);
                         }
-
+                    })
+                    .fail(function () {
+                        console.error("Error llamando API SEPOMEX");
                     });
-
                 }
 
             });
 
             return this;
         }
-    }); 
+    });
 });
-           
